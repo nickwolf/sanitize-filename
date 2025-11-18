@@ -6,7 +6,11 @@ const WINDOWS_RESERVED: &[&str] = &[
 ];
 
 fn is_illegal_char(ch: char) -> bool {
-    matches!(ch, '/' | '?' | '<' | '>' | '\\' | ':' | '*' | '|' | '"')
+    matches!(ch, '/' | '?' | '<' | '>' | '\\' | '*' | '|' | '"')
+}
+
+fn is_illegal_char_windows(ch: char) -> bool {
+    matches!(ch, ':')
 }
 
 fn is_control_char(ch: char) -> bool {
@@ -17,12 +21,13 @@ fn is_control_char(ch: char) -> bool {
 fn replace_illegal_or_control_char<'a>(
     name: impl Into<Cow<'a, str>>,
     replacement: &str,
+    is_windows: bool,
 ) -> Cow<'a, str> {
     let mut result = None;
     let name = name.into();
 
     for (i, c) in name.char_indices() {
-        if is_illegal_char(c) || is_control_char(c) {
+        if is_illegal_char(c) || is_control_char(c) || (is_windows && is_illegal_char_windows(c)) {
             if result.is_none() {
                 result.replace([&name[..i], replacement].concat());
             } else if let Some(ref mut s) = result {
@@ -113,7 +118,7 @@ pub fn sanitize_with_options<'a, S: Into<Cow<'a, str>>>(
     }: Options<'a>,
 ) -> Cow<'a, str> {
     let name = name.into();
-    let mut name = replace_illegal_or_control_char(name, replacement);
+    let mut name = replace_illegal_or_control_char(name, replacement, windows);
 
     if is_reserved(&name) {
         name = replacement.into();
