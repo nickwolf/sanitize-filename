@@ -1,3 +1,26 @@
+> **This is a mirror, kept alive so [MLM](https://github.com/CampingAvocado/MLM) can build.**
+>
+> The commit MLM pins is `2861a903d9e79d5cb2f613af4a282ce8a336b6e9`, on the `mlm-pin`
+> branch. It is one commit on top of upstream, "Allow : when not windows".
+
+### Where the original went
+
+MLM used to depend on `StirlingMouse/sanitize-filename`. In July 2026 MyAnonaMouse blocked the MLM
+client site-wide over a bug in how it built torrent download links. Not long after, the
+author's GitHub account was gone, and this dependency with it. MLM stopped building for
+everyone, because Cargo could no longer resolve the URL in its Cargo.toml.
+
+The commit itself was still reachable through the upstream fork network, so this repo is
+that commit, re-hosted so the build works again.
+
+### What this repo is not
+
+It is a mirror, not a maintained fork. Nothing here is modified and nothing new is
+planned. For real development, issues or releases, go upstream to
+[kardeiz/sanitize-filename](https://github.com/kardeiz/sanitize-filename).
+
+---
+
 # sanitize-filename
 
 A basic filename sanitizer, based on Node's [sanitize-filename](https://www.npmjs.com/package/sanitize-filename).
